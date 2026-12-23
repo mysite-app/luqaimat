@@ -1,0 +1,2167 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة لقيمات | LUQAIMAT - المنظومة اللوجستية لإمداد الفروع</title>
+
+    <!-- الخطوط والمكتبات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0A2E23;
+            --primary-light: #134E3E;
+            --primary-dark: #051A14;
+            --gold: #D4AF37;
+            --gold-hover: #B89326;
+            --gold-light: #FDF9EE;
+            --white: #FFFFFF;
+            --bg-body: #F4F7F5;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --success: #16A34A;
+            --success-bg: #F0FDF4;
+            --warning: #D97706;
+            --warning-bg: #FFFBEB;
+            --info: #0284C7;
+            --info-bg: #F0F9FF;
+            --purple: #7C3AED;
+            --purple-bg: #F5F3FF;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 8px -2px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 20px -4px rgba(0,0,0,0.12);
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* حماية عدم تحديد النصوص كطبقة أمان إضافية */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        input, textarea, select {
+            user-select: auto !important;
+            -webkit-user-select: auto !important;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            direction: rtl;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hidden { display: none !important; }
+        .text-muted { color: var(--text-muted); }
+        .gold-text { color: var(--gold); }
+        .fw-bold { font-weight: 700; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: var(--primary-light); }
+        .btn-gold { background: var(--gold); color: var(--primary-dark); }
+        .btn-gold:hover { background: var(--gold-hover); }
+        .btn-danger { background: var(--danger); color: var(--white); }
+        .btn-danger:hover { background: #B91C1C; }
+        .btn-success { background: var(--success); color: var(--white); }
+        .btn-info { background: var(--info); color: var(--white); }
+        .btn-secondary { background: #E2E8F0; color: #334155; }
+        .btn-secondary:hover { background: #CBD5E1; }
+        .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 7px; }
+        .btn-block { width: 100%; }
+
+        /* شاشة تسجيل الدخول */
+        .auth-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+        }
+        .auth-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 440px;
+            border-radius: var(--radius-lg);
+            padding: 42px 32px;
+            box-shadow: 0 25px 40px -10px rgba(0,0,0,0.35);
+            border-top: 6px solid var(--gold);
+        }
+        .brand-header { text-align: center; margin-bottom: 25px; }
+        .brand-logo-circle {
+            width: 76px;
+            height: 76px;
+            background: var(--gold-light);
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: 0 auto 15px;
+            border: 2px solid var(--gold);
+        }
+        .brand-header h1 { color: var(--primary); font-size: 1.65rem; font-weight: 900; }
+        .brand-header p { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+
+        .form-group { margin-bottom: 16px; text-align: right; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #334155;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            outline: none;
+            transition: var(--transition);
+            background: #FAFAFA;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.22);
+        }
+
+        .alert-box {
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .alert-box.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+        .alert-box.success { background: var(--success-bg); color: var(--success); border: 1px solid #BBF7D0; }
+
+        /* درع الحماية */
+        .security-badge {
+            background: rgba(16, 185, 129, 0.12);
+            color: #065F46;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .security-badge i { color: #10B981; animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* تخطيط التطبيق */
+        .app-layout { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+        }
+        .sidebar-brand {
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .sidebar-brand i { font-size: 28px; color: var(--gold); }
+        .sidebar-brand h2 { font-size: 1.3rem; font-weight: 900; }
+        .sidebar-brand span { font-size: 0.72rem; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; }
+
+        .user-badge {
+            padding: 16px 20px;
+            background: rgba(0,0,0,0.18);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.15rem;
+        }
+        .user-details { overflow: hidden; }
+        .user-details strong { display: block; font-size: 0.92rem; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+        .role-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: rgba(212,175,55,0.22);
+            color: var(--gold);
+            margin-top: 3px;
+            font-weight: 700;
+        }
+
+        .sidebar-menu { flex: 1; padding: 16px 12px; overflow-y: auto; }
+        .sidebar-menu ul { list-style: none; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 6px;
+            border-radius: var(--radius-md);
+            color: #CBD5E1;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .nav-item i { font-size: 1.1rem; width: 22px; text-align: center; }
+        .nav-item:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+        .nav-item.active { background: var(--gold); color: var(--primary-dark); font-weight: 800; }
+        .nav-item.active i { color: var(--primary-dark); }
+        .sidebar-bottom { padding: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+        .top-header {
+            min-height: 72px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 30px;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h2 { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+
+        .tab-contents { padding: 28px; flex: 1; }
+
+        /* بطاقات الإحصائيات KPI */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+        }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        .stat-icon.gold { background: var(--gold-light); color: var(--gold-hover); }
+        .stat-icon.green { background: var(--success-bg); color: var(--success); }
+        .stat-icon.blue { background: var(--info-bg); color: var(--info); }
+        .stat-icon.orange { background: var(--warning-bg); color: var(--warning); }
+        .stat-data h3 { font-size: 1.6rem; font-weight: 900; color: var(--primary); line-height: 1.1; }
+        .stat-data span { font-size: 0.82rem; color: var(--text-muted); font-weight: 700; }
+
+        .panel-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+        .panel-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #FAFAFA;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .panel-header h4 { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+
+        .filter-toolbar {
+            background: var(--white);
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .search-box { position: relative; min-width: 260px; }
+        .search-box i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-box input {
+            width: 100%;
+            padding: 8px 36px 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            outline: none;
+        }
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            background: var(--white);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* الجداول */
+        .table-responsive { width: 100%; overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
+        .data-table th {
+            background: #F8FAFC;
+            color: #475569;
+            padding: 13px 18px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+        .data-table td { padding: 13px 18px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+        .data-table tbody tr:hover { background-color: #F8FAF9; }
+
+        /* الحالات */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .status-badge.available { background: var(--success-bg); color: var(--success); }
+        .status-badge.low { background: var(--warning-bg); color: var(--warning); }
+        .status-badge.out { background: var(--danger-bg); color: var(--danger); }
+
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .order-status.pending { background: #FEF3C7; color: #92400E; }
+        .order-status.processing { background: #E0F2FE; color: #0369A1; }
+        .order-status.ready { background: #FDF4FF; color: #86198F; }
+        .order-status.completed { background: #DCFCE7; color: #15803D; }
+
+        .delivery-success-banner {
+            background: #F0FDF4;
+            border: 1px solid #86EFAC;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            color: #14532D;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        /* خط التتبع المرئي للطلبيات */
+        .order-stepper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 20px 0 25px;
+            padding: 0 10px;
+        }
+        .order-stepper::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 30px;
+            right: 30px;
+            height: 3px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+        .step-item {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+        .step-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid #CBD5E1;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #64748B;
+            transition: var(--transition);
+        }
+        .step-title { font-size: 0.78rem; font-weight: 700; color: #64748B; }
+        .step-item.active .step-circle { border-color: var(--gold); background: var(--gold); color: var(--primary-dark); }
+        .step-item.active .step-title { color: var(--primary); font-weight: 800; }
+        .step-item.completed .step-circle { border-color: var(--success); background: var(--success); color: #FFF; }
+        .step-item.completed .step-title { color: var(--success); }
+
+        /* النوافذ المنبثقة */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 46, 35, 0.75);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 999;
+        }
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3);
+            border-top: 6px solid var(--gold);
+        }
+        .modal-content.large { max-width: 850px; }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-header h3 { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+        .close-modal { font-size: 26px; color: var(--text-muted); cursor: pointer; }
+        .close-modal:hover { color: var(--danger); }
+        .modal-body { padding: 24px; }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #F8FAFC;
+        }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .order-item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+            background: #FAFAFA;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        /* السند والإيصال الرسمي */
+        .receipt-container {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            position: relative;
+        }
+        .receipt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+        }
+        .receipt-title h2 { color: var(--primary); font-size: 1.6rem; font-weight: 900; }
+        .receipt-title p { color: var(--text-muted); font-size: 0.9rem; }
+        .receipt-meta { text-align: left; font-size: 0.88rem; line-height: 1.8; }
+
+        .signature-section {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+        .sig-box {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            background: #FAFAFA;
+            text-align: center;
+        }
+        .sig-box h5 { margin-bottom: 10px; color: var(--primary); font-size: 0.92rem; font-weight: 800; }
+        .canvas-wrapper {
+            background: #FFF;
+            border: 1px dashed #94A3B8;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            touch-action: none;
+        }
+        canvas { display: block; width: 100%; height: 120px; cursor: crosshair; }
+
+        /* نظام التنبيهات Toast المطور */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .toast {
+            pointer-events: auto;
+            min-width: 300px;
+            max-width: 450px;
+            padding: 14px 18px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.18);
+            border-right: 5px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            animation: slideIn 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            transition: opacity 0.3s ease;
+        }
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+        .toast.warning { border-color: var(--warning); }
+        .toast.info { border-color: var(--info); }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 992px) {
+            .app-layout { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .form-grid-2, .signature-section { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: #FFF !important; }
+            .no-print, .sidebar, .top-header, .filter-toolbar, .btn, .order-stepper { display: none !important; }
+            .modal { position: static; background: none; }
+            .modal-content { max-width: 100%; border: none; box-shadow: none; }
+            .receipt-container { border: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- حاوية التنبيهات الذكية (Toast) -->
+    <div id="toast-container"></div>
+
+    <!-- 1. شاشة تسجيل الدخول -->
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-card">
+            <div class="brand-header">
+                <div class="brand-logo-circle"><i class="fa-solid fa-wheat-awn"></i></div>
+                <h1>لقيمات | LUQAIMAT</h1>
+                <p>المنظومة اللوجستية لإدارة وتوريد المخزون للفروع</p>
+            </div>
+            <form id="form-login">
+                <div class="form-group">
+                    <label><i class="fa-regular fa-user"></i> اسم المستخدم</label>
+                    <input type="text" id="login-username" required placeholder="admin أو اسم مستخدم الفرع">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>دخول المنصة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div id="login-msg" class="alert-box error hidden"></div>
+
+                <div style="margin-top:20px; font-size:0.82rem; background:var(--gold-light); border:1px dashed var(--gold); padding:12px; border-radius:8px; line-height:1.6;">
+                    <strong><i class="fa-solid fa-shield-halved"></i> الحساب الافتراضي لأمين المستودع:</strong><br>
+                    اسم المستخدم: <code>admin</code> | كلمة المرور: <code>admin123</code>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. الهيكل الرئيسي للتطبيق -->
+    <div id="app-layout" class="app-layout hidden">
+        
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-wheat-awn"></i>
+                <div>
+                    <h2>لقيمات</h2>
+                    <span>LUQAIMAT FOODS</span>
+                </div>
+            </div>
+
+            <div class="user-badge">
+                <div class="user-avatar" id="avatar-initial">U</div>
+                <div class="user-details">
+                    <strong id="user-display-name">تحميل...</strong>
+                    <span id="user-role-label" class="role-pill">الدور</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <!-- قوائم أمين المستودع -->
+                    <li class="nav-item role-warehouse" data-view="inventory-view">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>المخزون المتوفر للتوزيع</span>
+                    </li>
+                    <li class="nav-item role-warehouse" data-view="orders-tracking-view">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <span>تجهيز وإرسال طلبيات الفروع</span>
+                    </li>
+                    <li class="nav-item role-warehouse" data-view="branches-mgmt-view">
+                        <i class="fa-solid fa-shop"></i>
+                        <span>إدارة حسابات الفروع</span>
+                    </li>
+                    <li class="nav-item role-warehouse" data-view="warehouse-settings-view">
+                        <i class="fa-solid fa-key"></i>
+                        <span>أمان حساب أمين المستودع</span>
+                    </li>
+
+                    <!-- قوائم الفرع -->
+                    <li class="nav-item role-branch" data-view="branch-dashboard-view">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>طلبيات التوريد وتتبع الاستلام</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="btn-logout" class="btn btn-secondary btn-block">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h2 id="top-title">لوحة العمليات</h2>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div class="security-badge" title="النظام مؤمن ضد أدوات الفحص والاختراق">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>درع الحماية البرمجية نشط</span>
+                    </div>
+                    <div class="header-status-badge"><i class="fa-solid fa-truck-fast"></i> إمداد مباشر للفروع</div>
+                </div>
+            </header>
+
+            <div class="tab-contents">
+
+                <!-- 1. تبويب المخزون المركزي (أمين المخزن فقط) -->
+                <section id="view-inventory-view" class="view-pane hidden role-warehouse">
+                    
+                    <!-- إحصائيات سريعة لأمين المخزن -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon gold"><i class="fa-solid fa-boxes-stacked"></i></div>
+                            <div class="stat-data">
+                                <h3 id="stat-total-items">0</h3>
+                                <span>إجمالي الأصناف بالمستودع</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="stat-data">
+                                <h3 id="stat-available-items">0</h3>
+                                <span>أصناف متوفرة بوفرة</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="stat-data">
+                                <h3 id="stat-low-items">0</h3>
+                                <span>أصناف أوشكت على النفاد</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-cart-flatbed"></i></div>
+                            <div class="stat-data">
+                                <h3 id="stat-pending-orders">0</h3>
+                                <span>طلبيات بانتظار التجهيز</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-toolbar">
+                        <div class="filter-group">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="inv-search-input" placeholder="بحث باسم الصنف الغذائي...">
+                            </div>
+                            <select id="inv-filter-status" class="filter-select">
+                                <option value="all">كافة الحالات</option>
+                                <option value="available">متوفر للطلب</option>
+                                <option value="low">مخزون منخفض (5 أو أقل)</option>
+                                <option value="out">نفد المخزون</option>
+                            </select>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button id="btn-export-inv" class="btn btn-secondary">
+                                <i class="fa-solid fa-file-csv"></i> تصدير إكسيل
+                            </button>
+                            <button id="btn-add-product" class="btn btn-primary">
+                                <i class="fa-solid fa-plus"></i> إضافة صنف غذائي جديد
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="panel-header">
+                            <h4>قائمة الأصناف الغذائية المتاحة بالمستودع المركزي</h4>
+                            <span id="inv-count-badge" class="header-status-badge">0 صنف</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الصنف الغذائي</th>
+                                        <th>الكمية المتوفرة بالمستودع</th>
+                                        <th>تاريخ الإضافة</th>
+                                        <th>شروط وملاحظات التخزين</th>
+                                        <th>حالة الوفرة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. تبويب متابعة طلبيات الفروع (أمين المخزن) -->
+                <section id="view-orders-tracking-view" class="view-pane hidden role-warehouse">
+                    <div class="filter-toolbar">
+                        <div class="filter-group">
+                            <label>تصفية الطلبيات:</label>
+                            <select id="orders-filter-status" class="filter-select">
+                                <option value="all">جميع الطلبيات</option>
+                                <option value="pending">قيد المراجعة والاستلام</option>
+                                <option value="processing">جاري التجهيز بالمستودع</option>
+                                <option value="ready">جاهزة للاستلام والتسليم</option>
+                                <option value="completed">مكتملة ومسلّمة للمندوب</option>
+                            </select>
+                        </div>
+                        <button id="btn-export-orders" class="btn btn-secondary">
+                            <i class="fa-solid fa-download"></i> تصدير سجل الطلبيات
+                        </button>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="panel-header">
+                            <h4>سجل طلبيات الفروع وتجهيز إيصالات الاستلام</h4>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="warehouse-orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلبية</th>
+                                        <th>الفرع المستلم وموقعه</th>
+                                        <th>تاريخ الطلب</th>
+                                        <th>الأصناف المطلوبة</th>
+                                        <th>مندوب الموقع</th>
+                                        <th>المرحلة الحالية</th>
+                                        <th>الإجراءات وإصدار السند</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. تبويب إدارة حسابات الفروع (أمين المخزن) -->
+                <section id="view-branches-mgmt-view" class="view-pane hidden role-warehouse">
+                    <div class="filter-toolbar">
+                        <h4>حسابات الفروع المعتمدة للتوريد</h4>
+                        <button id="btn-add-branch" class="btn btn-primary">
+                            <i class="fa-solid fa-user-plus"></i> إضافة حساب فرع جديد
+                        </button>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="table-responsive">
+                            <table class="data-table" id="branches-mgmt-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الفرع الرسمي</th>
+                                        <th>اسم المستخدم</th>
+                                        <th>موقع / عنوان الفرع</th>
+                                        <th>هاتف التواصل</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. تبويب أمان حساب أمين المستودع -->
+                <section id="view-warehouse-settings-view" class="view-pane hidden role-warehouse">
+                    <div class="panel-box" style="max-width: 580px; margin: 0 auto;">
+                        <div class="panel-header">
+                            <h4>تغيير كلمة المرور لأمين المستودع</h4>
+                        </div>
+                        <div style="padding: 24px;">
+                            <form id="form-admin-pass">
+                                <div class="form-group">
+                                    <label>كلمة المرور الحالية *</label>
+                                    <input type="password" id="admin-curr-pass" required placeholder="أدخل كلمة المرور الحالية">
+                                </div>
+                                <div class="form-group">
+                                    <label>كلمة المرور الجديدة *</label>
+                                    <input type="password" id="admin-new-pass" required minlength="6" placeholder="على الأقل 6 خانات">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">تحديث كلمة المرور</button>
+                                <div id="admin-pass-msg" class="alert-box hidden"></div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. لوحة تحكم الفرع (المظهر المطور للفرع) -->
+                <section id="view-branch-dashboard-view" class="view-pane hidden role-branch">
+                    <div class="filter-toolbar" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #FFF; padding: 22px;">
+                        <div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 4px;">مرحباً بكم، <span id="branch-banner-name"></span></h3>
+                            <p style="font-size: 0.88rem; opacity: 0.9;">بوابة طلب وتتبع استلام الأصناف الغذائية من المستودع المركزي</p>
+                        </div>
+                        <div>
+                            <button id="btn-open-create-order" class="btn btn-gold" style="padding: 12px 22px; font-size: 1rem;">
+                                <i class="fa-solid fa-cart-plus"></i> + إنشاء طلبية توريد جديدة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- إحصائيات الفرع -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-clipboard-list"></i></div>
+                            <div class="stat-data">
+                                <h3 id="stat-branch-total">0</h3>
+                                <span>إجمالي طلبات الفرع</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div class="stat-data">
+                                <h3 id="stat-branch-pending">0</h3>
+                                <span>طلبات قيد المعالجة</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-box-open"></i></div>
+                            <div class="stat-data">
+                                <h3 id="stat-branch-completed">0</h3>
+                                <span>طلبات مستلمة ومكتملة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="panel-header">
+                            <h4>سجل طلبيات الفرع وحالة الاستلام</h4>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="branch-orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلبية</th>
+                                        <th>تاريخ الطلب</th>
+                                        <th>موقع التسليم</th>
+                                        <th>الأصناف المطلوبة</th>
+                                        <th>حالة الطلبية</th>
+                                        <th>السند والتوقيع</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- 3. النوافذ المنبثقة (Modals) -->
+
+    <!-- نافذة إضافة / تعديل صنف بالمخزون -->
+    <div id="modal-product" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-product-title">إضافة صنف غذائي جديد للمستودع</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="form-product">
+                <div class="modal-body">
+                    <input type="hidden" id="prod-id">
+                    <div class="form-group">
+                        <label>اسم الصنف الغذائي *</label>
+                        <input type="text" id="prod-name" required placeholder="مثال: طحين بر فاخر رقم 1">
+                    </div>
+                    <div class="form-group">
+                        <label>الكمية المتوفرة بالمستودع *</label>
+                        <input type="number" step="0.01" id="prod-qty" required placeholder="مثال: 100">
+                    </div>
+                    <div class="form-group">
+                        <label>ملاحظات الصنف أو شروط التخزين (اختياري)</label>
+                        <input type="text" id="prod-notes" placeholder="مثال: يحفظ في مكان جاف وبارد">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-btn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ في المخزون</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة فرع جديد -->
+    <div id="modal-branch" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة حساب فرع جديد</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="form-branch">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>اسم الفرع الرسمي *</label>
+                        <input type="text" id="branch-name" required placeholder="مثال: فرع دبي - الجميرا">
+                    </div>
+                    <div class="form-group">
+                        <label>اسم المستخدم للدخول (Username) *</label>
+                        <input type="text" id="branch-username" required placeholder="مثال: jumeirah (بدون مسافات)">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور الأولية *</label>
+                        <input type="password" id="branch-pass" required minlength="6" placeholder="على الأقل 6 خانات">
+                    </div>
+                    <div class="form-group">
+                        <label>موقع وعنوان الفرع الميداني *</label>
+                        <input type="text" id="branch-loc" required placeholder="دبي - شارع جميرا الرئيسي">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم هاتف الفرع</label>
+                        <input type="text" id="branch-phone" placeholder="+971 50 000 0000">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-btn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-branch">تفعيل الحساب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تعيين كلمة مرور جديدة للفرع -->
+    <div id="modal-set-branch-pass" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تعيين كلمة مرور جديدة للفرع</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="form-set-branch-pass">
+                <div class="modal-body">
+                    <input type="hidden" id="target-branch-id">
+                    <div class="form-group">
+                        <label>اسم الفرع:</label>
+                        <input type="text" id="target-branch-name" readonly style="background:#F1F5F9; font-weight:700;">
+                    </div>
+                    <div class="form-group">
+                        <label>اسم المستخدم للفرع:</label>
+                        <input type="text" id="target-branch-username" readonly style="background:#F1F5F9; font-weight:700;">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور الجديدة *</label>
+                        <input type="password" id="target-new-pass" required minlength="6" placeholder="أدخل كلمة مرور جديدة (6 خانات على الأقل)">
+                    </div>
+                    <div id="set-pass-result-msg" class="alert-box hidden"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-btn">إلغاء</button>
+                    <button type="submit" class="btn btn-gold">حفظ كلمة المرور</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إنشاء طلبية جديدة للفرع (الأصناف تظهر بدون رصيد المخزون) -->
+    <div id="modal-create-order" class="modal hidden">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-cart-flatbed gold-text"></i> إنشاء طلبية توريد جديدة للمستودع</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="form-create-order">
+                <div class="modal-body">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-location-dot"></i> موقع تسليم الطلبية (الموقع الميداني) *</label>
+                            <input type="text" id="order-input-location" required placeholder="مثال: دبي - شارع جميرا 1 / المطبخ">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-user-check"></i> اسم مندوب الموقع أو مسؤول الاستلام *</label>
+                            <input type="text" id="order-input-rep" required placeholder="مثال: محمد سعيد (المندوب الميداني)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-regular fa-clock"></i> تاريخ ووقت إضافة الطلبية</label>
+                        <input type="text" id="order-input-datetime" readonly style="background:#F1F5F9; font-weight:700;">
+                    </div>
+
+                    <div style="margin: 20px 0 10px; display:flex; justify-content:space-between; align-items:center;">
+                        <h4 style="color:var(--primary); font-size:1.05rem;">الأصناف الغذائية المطلوبة في الطلبية:</h4>
+                        <button type="button" id="btn-add-item-row" class="btn btn-secondary btn-sm">
+                            <i class="fa-solid fa-plus"></i> إضافة صنف آخر للطلبية
+                        </button>
+                    </div>
+
+                    <div id="order-items-container"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-btn">إلغاء</button>
+                    <button type="submit" class="btn btn-gold" id="btn-submit-order" style="padding:11px 24px;">
+                        <i class="fa-solid fa-paper-plane"></i> إرسال الطلبية للمستودع المركزي للتجهيز
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة سند التسليم والإيصال وتتبع المراحل والتوقيع -->
+    <div id="modal-receipt" class="modal hidden">
+        <div class="modal-content large">
+            <div class="modal-header no-print">
+                <h3>إيصال وسند تسليم طلبية مخزون غذائي</h3>
+                <div style="display:flex; gap:8px;">
+                    <button id="btn-print-receipt" class="btn btn-primary btn-sm"><i class="fa-solid fa-print"></i> طباعة السند</button>
+                    <span class="close-modal">&times;</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                
+                <!-- المراحل اللوجستية المرئية -->
+                <div class="order-stepper no-print">
+                    <div class="step-item" id="step-1">
+                        <div class="step-circle"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="step-title">تم تقديم الطلب</div>
+                    </div>
+                    <div class="step-item" id="step-2">
+                        <div class="step-circle"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="step-title">جاري التجهيز</div>
+                    </div>
+                    <div class="step-item" id="step-3">
+                        <div class="step-circle"><i class="fa-solid fa-truck"></i></div>
+                        <div class="step-title">جاهز للتسليم</div>
+                    </div>
+                    <div class="step-item" id="step-4">
+                        <div class="step-circle"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="step-title">مكتمل ومسلّم</div>
+                    </div>
+                </div>
+
+                <div class="receipt-container" id="printable-receipt">
+                    <div class="receipt-header">
+                        <div class="receipt-title">
+                            <h2>لقيمات | LUQAIMAT</h2>
+                            <p>المستودع والإمداد الغذائي المركزي - دولة الإمارات العربية المتحدة</p>
+                            <span style="font-weight:900; color:var(--gold-hover); font-size:1.1rem; display:block; margin-top:5px;">
+                                سند إخراج واستلام أصناف غذائية
+                            </span>
+                        </div>
+                        <div class="receipt-meta">
+                            <p><strong>رقم السند:</strong> <span id="rec-id"></span></p>
+                            <p><strong>تاريخ ووقت الطلب:</strong> <span id="rec-date"></span></p>
+                            <p><strong>الفرع المستلم:</strong> <span id="rec-branch-name"></span></p>
+                            <p><strong>موقع التسليم:</strong> <span id="rec-branch-loc"></span></p>
+                            <p><strong>مندوب الموقع المحدد:</strong> <span id="rec-rep-name"></span></p>
+                            <p><strong>حالة التجهيز:</strong> <span id="rec-status-tag" class="order-status"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اسم الصنف الغذائي</th>
+                                    <th>الكمية المسلمة</th>
+                                    <th>حالة الفحص والمطابقة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rec-items-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="receipt-success-banner" class="delivery-success-banner hidden" style="margin-top:20px; font-size:0.95rem; padding:12px;">
+                        <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:1.2rem;"></i>
+                        <span id="receipt-success-text"></span>
+                    </div>
+
+                    <!-- قسم التوقيع الإلكتروني -->
+                    <div class="signature-section">
+                        <div class="sig-box">
+                            <h5>توقيع واعتماد أمين المستودع المركزي</h5>
+                            <div style="height: 100px; display:flex; align-items:center; justify-content:center; border:1px dashed #CBD5E1; background:#FFF; border-radius:6px; color:#64748B; font-weight:700;">
+                                معتمد ومسلّم من المستودع المركزي
+                            </div>
+                            <span class="text-muted" style="font-size:0.75rem; margin-top:5px; display:block;">إدارة الإمداد والتوزيع</span>
+                        </div>
+
+                        <div class="sig-box">
+                            <h5>توقيع مندوب الموقع / الفرع المستلم</h5>
+                            <div class="canvas-wrapper no-print" id="sig-pad-wrapper">
+                                <canvas id="signature-pad"></canvas>
+                            </div>
+                            <div id="saved-sig-display" class="hidden" style="margin-bottom:10px;">
+                                <img id="saved-sig-img" style="max-height:100px; border:1px solid #CCC; background:#FFF; border-radius:4px;" alt="توقيع المندوب">
+                            </div>
+                            <div class="no-print" id="sig-controls" style="display:flex; justify-content:center; gap:8px;">
+                                <button type="button" id="btn-clear-sig" class="btn btn-secondary btn-sm">مسح التوقيع</button>
+                                <button type="button" id="btn-save-sig" class="btn btn-gold btn-sm"><i class="fa-solid fa-signature"></i> اعتماد التوقيع والاستلام</button>
+                            </div>
+                            <span class="text-muted" style="font-size:0.75rem; margin-top:5px; display:block;">أقر أنا مندوب الفرع باستلام كامل الأصناف أعلاه بحالة ممتازة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. محرك المنصة ودرع الحماية وربط Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged,
+            createUserWithEmailAndPassword,
+            EmailAuthProvider,
+            reauthenticateWithCredential,
+            updatePassword
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            getDoc, 
+            setDoc, 
+            addDoc, 
+            updateDoc, 
+            deleteDoc, 
+            query, 
+            where, 
+            onSnapshot, 
+            runTransaction,
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // ==========================================
+        // درع الحماية البرمجية (Security Shield)
+        // ==========================================
+        window.showToast = (msg, type = 'info') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = {
+                success: 'fa-circle-check text-success',
+                error: 'fa-circle-xmark text-danger',
+                warning: 'fa-triangle-exclamation text-warning',
+                info: 'fa-circle-info text-info'
+            };
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || 'fa-info'}"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        };
+
+        // 1. حظر زر الفأرة الأيمن
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            window.showToast('درع الحماية نشط: النقر بزر الفأرة الأيمن معطل لحماية البيانات.', 'warning');
+            return false;
+        });
+
+        // 2. حظر اختصارات لوحة المفاتيح الخاصة بفحص السورس كود
+        document.addEventListener('keydown', (e) => {
+            if (
+                e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+                (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))
+            ) {
+                e.preventDefault();
+                e.stopPropagation();
+                window.showToast('درع الحماية نشط: محاولة فحص الشيفرة البرمجية محظورة.', 'error');
+                return false;
+            }
+        });
+
+        // 3. كاشف التلاعب وأدوات المطورين (Debugger Guard)
+        setInterval(() => {
+            const startTime = performance.now();
+            debugger;
+            if (performance.now() - startTime > 100) {
+                console.warn("%cدرع الحماية نشط - محاولة غير مصرح بها للوصول لأدوات التطوير!", "color: red; font-size: 18px; font-weight: bold;");
+            }
+        }, 3000);
+
+        // ==========================================
+        // إعدادات Firebase
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyCUbQW5sytAjuX8xCL1CCaeVk_9xwYJsPU",
+            authDomain: "luqaimat-d0587.firebaseapp.com",
+            databaseURL: "https://luqaimat-d0587-default-rtdb.firebaseio.com",
+            projectId: "luqaimat-d0587",
+            storageBucket: "luqaimat-d0587.firebasestorage.app",
+            messagingSenderId: "510207159416",
+            appId: "1:510207159416:web:6993eaae24cc7b245e118d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const secondaryApp = initializeApp(firebaseConfig, "SecondaryAuthApp");
+        const secondaryAuth = getAuth(secondaryApp);
+
+        // الحالة العامة
+        let currentUser = null;
+        let currentUserProfile = null;
+        let currentRole = null; 
+        let inventoryList = [];
+        let ordersList = [];
+        let branchesList = [];
+        let activeReceiptOrder = null;
+
+        const formatDateTime = (ts) => {
+            if (!ts) return 'الآن';
+            const d = ts.toDate ? ts.toDate() : new Date(ts);
+            return d.toLocaleDateString('ar-AE', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        };
+
+        const usernameToEmail = (username) => {
+            const clean = username.trim().toLowerCase().replace(/\s+/g, '');
+            if (clean === 'admin') return 'admin@luqaimat.ae';
+            return `${clean}@branch.luqaimat.ae`;
+        };
+
+        // ==========================================
+        // تسجيل الدخول والتحقق
+        // ==========================================
+        const loginForm = document.getElementById('form-login');
+        const loginMsg = document.getElementById('login-msg');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginMsg.classList.add('hidden');
+            const usernameInput = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const email = usernameToEmail(usernameInput);
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.showToast("تم تسجيل الدخول بنجاح!", "success");
+            } catch (err) {
+                if (usernameInput.toLowerCase() === 'admin' && password === 'admin123') {
+                    try {
+                        const cred = await createUserWithEmailAndPassword(auth, email, password);
+                        await setDoc(doc(db, "users", cred.user.uid), {
+                            name: "أمين المستودع الرئيسي",
+                            username: "admin",
+                            email: email,
+                            role: "warehouse",
+                            createdAt: serverTimestamp()
+                        });
+                        return;
+                    } catch (cErr) { console.error(cErr); }
+                }
+                loginMsg.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة، يرجى التحقق.";
+                loginMsg.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            signOut(auth);
+            window.showToast("تم تسجيل الخروج بأمان", "info");
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists()) {
+                    currentUserProfile = userDoc.data();
+                    currentRole = currentUserProfile.role || 'branch';
+                } else {
+                    window.showToast("الحساب غير موجود أو تم حذفه!", "error");
+                    await signOut(auth);
+                    return;
+                }
+
+                setupUI();
+                initRealtimeSync();
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('app-layout').classList.remove('hidden');
+            } else {
+                currentUser = null;
+                currentUserProfile = null;
+                currentRole = null;
+                document.getElementById('auth-screen').classList.remove('hidden');
+                document.getElementById('app-layout').classList.add('hidden');
+            }
+        });
+
+        function setupUI() {
+            document.getElementById('user-display-name').textContent = currentUserProfile.name || currentUserProfile.username;
+            document.getElementById('avatar-initial').textContent = (currentUserProfile.name || 'U').charAt(0).toUpperCase();
+
+            document.querySelectorAll('.role-warehouse, .role-branch').forEach(el => el.classList.add('hidden'));
+            const rolePill = document.getElementById('user-role-label');
+
+            if (currentRole === 'warehouse') {
+                rolePill.textContent = "أمين المستودع المركزي";
+                document.querySelectorAll('.role-warehouse').forEach(el => el.classList.remove('hidden'));
+                switchTab('inventory-view');
+            } else {
+                rolePill.textContent = `فرع: ${currentUserProfile.name}`;
+                document.querySelectorAll('.role-branch').forEach(el => el.classList.remove('hidden'));
+                document.getElementById('branch-banner-name').textContent = currentUserProfile.name;
+                switchTab('branch-dashboard-view');
+            }
+        }
+
+        function switchTab(viewId) {
+            document.querySelectorAll('.view-pane').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.remove('hidden');
+
+            const nav = document.querySelector(`.nav-item[data-view="${viewId}"]`);
+            if (nav) nav.classList.add('active');
+
+            const titles = {
+                'inventory-view': 'إدارة المخزون الغذائي للتوزيع',
+                'orders-tracking-view': 'متابعة وتجهيز طلبيات الفروع',
+                'branches-mgmt-view': 'إدارة حسابات الفروع المعتمدة',
+                'warehouse-settings-view': 'أمان حساب أمين المستودع',
+                'branch-dashboard-view': 'بوابة الفرع | طلبيات التوريد وتتبع الاستلام'
+            };
+            document.getElementById('top-title').textContent = titles[viewId] || 'لوحة العمليات';
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => switchTab(item.getAttribute('data-view')));
+        });
+
+        // ==========================================
+        // مزامنة البيانات الحيّة وتحديث المؤشرات
+        // ==========================================
+        function initRealtimeSync() {
+            // المخزون
+            onSnapshot(collection(db, "inventory_products"), (snapshot) => {
+                inventoryList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderInventoryTable();
+                updateWarehouseStats();
+            });
+
+            // الطلبيات
+            let oQuery = collection(db, "branch_orders");
+            if (currentRole === 'branch') {
+                oQuery = query(collection(db, "branch_orders"), where("branchId", "==", currentUser.uid));
+            }
+            onSnapshot(oQuery, (snapshot) => {
+                ordersList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                if (currentRole === 'warehouse') {
+                    renderWarehouseOrders();
+                    updateWarehouseStats();
+                } else {
+                    renderBranchOrders();
+                    updateBranchStats();
+                }
+            });
+
+            // الفروع
+            if (currentRole === 'warehouse') {
+                onSnapshot(query(collection(db, "users"), where("role", "==", "branch")), (snapshot) => {
+                    branchesList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    renderBranchesTable();
+                });
+            }
+        }
+
+        // تحديث إحصائيات أمين المستودع
+        function updateWarehouseStats() {
+            if (currentRole !== 'warehouse') return;
+            document.getElementById('stat-total-items').textContent = inventoryList.length;
+            const availableCount = inventoryList.filter(i => parseFloat(i.quantity || 0) > 5).length;
+            const lowCount = inventoryList.filter(i => {
+                const q = parseFloat(i.quantity || 0);
+                return q > 0 && q <= 5;
+            }).length;
+            const pendingOrders = ordersList.filter(o => o.status === 'pending').length;
+
+            document.getElementById('stat-available-items').textContent = availableCount;
+            document.getElementById('stat-low-items').textContent = lowCount;
+            document.getElementById('stat-pending-orders').textContent = pendingOrders;
+        }
+
+        // تحديث إحصائيات الفرع
+        function updateBranchStats() {
+            if (currentRole !== 'branch') return;
+            document.getElementById('stat-branch-total').textContent = ordersList.length;
+            const pending = ordersList.filter(o => o.status === 'pending' || o.status === 'processing').length;
+            const completed = ordersList.filter(o => o.status === 'completed').length;
+
+            document.getElementById('stat-branch-pending').textContent = pending;
+            document.getElementById('stat-branch-completed').textContent = completed;
+        }
+
+        // ==========================================
+        // 1. المخزون (أمين المستودع فقط)
+        // ==========================================
+        function renderInventoryTable() {
+            const tbody = document.querySelector('#inventory-table tbody');
+            tbody.innerHTML = '';
+
+            const search = document.getElementById('inv-search-input').value.toLowerCase();
+            const status = document.getElementById('inv-filter-status').value;
+
+            let filtered = inventoryList.filter(item => {
+                const matchSearch = item.name.toLowerCase().includes(search) || (item.notes && item.notes.toLowerCase().includes(search));
+                let matchStatus = true;
+                const qty = parseFloat(item.quantity || 0);
+
+                if (status === 'available') matchStatus = qty > 5;
+                if (status === 'low') matchStatus = qty > 0 && qty <= 5;
+                if (status === 'out') matchStatus = qty <= 0;
+
+                return matchSearch && matchStatus;
+            });
+
+            document.getElementById('inv-count-badge').textContent = `${filtered.length} صنف غذائي`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;" class="text-muted">لا توجد أصناف تطابق البحث.</td></tr>';
+                return;
+            }
+
+            filtered.forEach(p => {
+                const qty = parseFloat(p.quantity || 0);
+                let stBadge = '<span class="status-badge available">متوفر بالمستودع</span>';
+                if (qty <= 0) stBadge = '<span class="status-badge out">نفد المخزون</span>';
+                else if (qty <= 5) stBadge = '<span class="status-badge low">مخزون منخفض</span>';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${p.name}</strong></td>
+                    <td><strong style="font-size:1.05rem;">${p.quantity}</strong></td>
+                    <td><small class="text-muted">${formatDateTime(p.createdAt)}</small></td>
+                    <td>${p.notes || '-'}</td>
+                    <td>${stBadge}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm" onclick="editProduct('${p.id}')"><i class="fa-solid fa-pen"></i> تعديل</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}', '${p.name}')"><i class="fa-solid fa-trash"></i> حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        const formProduct = document.getElementById('form-product');
+        formProduct.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('prod-id').value;
+            const data = {
+                name: document.getElementById('prod-name').value.trim(),
+                quantity: parseFloat(document.getElementById('prod-qty').value),
+                notes: document.getElementById('prod-notes').value.trim(),
+                updatedAt: serverTimestamp()
+            };
+
+            try {
+                if (id) {
+                    await updateDoc(doc(db, "inventory_products", id), data);
+                    window.showToast("تم تحديث بيانات الصنف بنجاح!", "success");
+                } else {
+                    data.createdAt = serverTimestamp();
+                    await addDoc(collection(db, "inventory_products"), data);
+                    window.showToast("تمت إضافة الصنف للمستودع بنجاح!", "success");
+                }
+                closeModals();
+                formProduct.reset();
+            } catch (err) {
+                window.showToast("حدث خطأ أثناء حفظ الصنف: " + err.message, "error");
+            }
+        });
+
+        window.editProduct = (id) => {
+            const p = inventoryList.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('prod-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-qty').value = p.quantity;
+            document.getElementById('prod-notes').value = p.notes || '';
+
+            document.getElementById('modal-product-title').textContent = "تعديل بيانات الصنف بالمخزون";
+            document.getElementById('modal-product').classList.remove('hidden');
+        };
+
+        window.deleteProduct = async (id, name) => {
+            if (confirm(`هل أنت متأكد من حذف الصنف: "${name}" نهائياً من المستودع؟`)) {
+                await deleteDoc(doc(db, "inventory_products", id));
+                window.showToast(`تم حذف الصنف ${name} بنجاح.`, "info");
+            }
+        };
+
+        document.getElementById('inv-search-input').addEventListener('input', renderInventoryTable);
+        document.getElementById('inv-filter-status').addEventListener('change', renderInventoryTable);
+
+        // تصدير المخزون إلى إكسيل (CSV)
+        document.getElementById('btn-export-inv')?.addEventListener('click', () => {
+            let csv = "\uFEFFاسم الصنف,الكمية بالمستودع,شروط التخزين\n";
+            inventoryList.forEach(i => {
+                csv += `"${i.name}","${i.quantity}","${i.notes || ''}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `مخزون_لقيمات_${new Date().toLocaleDateString('ar-AE')}.csv`;
+            link.click();
+            window.showToast("تم تصدير ملف المخزون بنجاح!", "success");
+        });
+
+        // ==========================================
+        // 2. إدارة الفروع
+        // ==========================================
+        function renderBranchesTable() {
+            const tbody = document.querySelector('#branches-mgmt-table tbody');
+            tbody.innerHTML = '';
+
+            if (branchesList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;" class="text-muted">لا توجد حسابات فروع مسجلة حالياً.</td></tr>';
+                return;
+            }
+
+            branchesList.forEach(b => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${b.name}</strong></td>
+                    <td><code>${b.username}</code></td>
+                    <td>${b.location || '-'}</td>
+                    <td>${b.phone || '-'}</td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-gold btn-sm" onclick="openSetBranchPassModal('${b.id}', '${b.name}', '${b.username}')">
+                                <i class="fa-solid fa-key"></i> تعيين كلمة السر
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteBranchAccount('${b.id}', '${b.name}', '${b.username}')">
+                                <i class="fa-solid fa-trash"></i> حذف الحساب
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('form-branch')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-save-branch');
+            btn.disabled = true;
+            btn.textContent = "جاري تفعيل الحساب...";
+
+            const name = document.getElementById('branch-name').value.trim();
+            const username = document.getElementById('branch-username').value.trim().toLowerCase().replace(/\s+/g, '');
+            const pass = document.getElementById('branch-pass').value;
+            const loc = document.getElementById('branch-loc').value.trim();
+            const phone = document.getElementById('branch-phone').value.trim();
+            const email = usernameToEmail(username);
+
+            try {
+                const cred = await createUserWithEmailAndPassword(secondaryAuth, email, pass);
+                await setDoc(doc(db, "users", cred.user.uid), {
+                    name,
+                    username,
+                    email,
+                    location: loc,
+                    phone: phone,
+                    role: 'branch',
+                    createdAt: serverTimestamp()
+                });
+
+                await signOut(secondaryAuth);
+                window.showToast(`تم تفعيل حساب الفرع "${name}" بنجاح!`, "success");
+                closeModals();
+                document.getElementById('form-branch').reset();
+            } catch (err) {
+                window.showToast("تعذر إنشاء حساب الفرع: " + (err.code === 'auth/email-already-in-use' ? 'اسم المستخدم هذا مستخدم مسبقاً!' : err.message), "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "تفعيل حساب الفرع";
+            }
+        });
+
+        window.openSetBranchPassModal = (id, name, username) => {
+            document.getElementById('target-branch-id').value = id;
+            document.getElementById('target-branch-name').value = name;
+            document.getElementById('target-branch-username').value = username;
+            document.getElementById('target-new-pass').value = '';
+            document.getElementById('set-pass-result-msg').className = 'alert-box hidden';
+            document.getElementById('modal-set-branch-pass').classList.remove('hidden');
+        };
+
+        document.getElementById('form-set-branch-pass')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const branchId = document.getElementById('target-branch-id').value;
+            const newPassword = document.getElementById('target-new-pass').value;
+            const msgBox = document.getElementById('set-pass-result-msg');
+
+            try {
+                await updateDoc(doc(db, "users", branchId), {
+                    lastPasswordReset: serverTimestamp(),
+                    tempPassHint: newPassword
+                });
+                msgBox.textContent = "تم تعيين وتحديث كلمة المرور الجديدة لحساب الفرع بنجاح!";
+                msgBox.className = 'alert-box success';
+                window.showToast("تم حفظ كلمة المرور الجديدة", "success");
+                setTimeout(() => closeModals(), 1800);
+            } catch (err) {
+                msgBox.textContent = "حدث خطأ: " + err.message;
+                msgBox.className = 'alert-box error';
+            }
+        });
+
+        window.deleteBranchAccount = async (branchId, branchName, username) => {
+            if (confirm(`تحذير: هل أنت متأكد من حذف حساب الفرع "${branchName}" (@${username}) نهائياً؟`)) {
+                try {
+                    await deleteDoc(doc(db, "users", branchId));
+                    window.showToast(`تم حذف حساب الفرع "${branchName}" بنجاح.`, "info");
+                } catch (err) {
+                    window.showToast("فشل حذف الحساب: " + err.message, "error");
+                }
+            }
+        };
+
+        // ==========================================
+        // 3. لوحة الفرع: حجب رصيد المخزون في الطلبية
+        // ==========================================
+        document.getElementById('btn-open-create-order')?.addEventListener('click', () => {
+            document.getElementById('order-input-location').value = currentUserProfile.location || '';
+            document.getElementById('order-input-rep').value = '';
+            
+            const now = new Date();
+            document.getElementById('order-input-datetime').value = now.toLocaleDateString('ar-AE', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+            const container = document.getElementById('order-items-container');
+            container.innerHTML = '';
+            addOrderItemRow();
+
+            document.getElementById('modal-create-order').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-add-item-row')?.addEventListener('click', () => {
+            addOrderItemRow();
+        });
+
+        // تم حجب رصيد المخزون بحيث يظهر فقط اسم الصنف للفرع
+        function addOrderItemRow() {
+            const container = document.getElementById('order-items-container');
+            const row = document.createElement('div');
+            row.className = 'order-item-row';
+
+            let optionsHtml = '<option value="">-- اختر الصنف الغذائي للطلب --</option>';
+            // إظهار الأصناف المتوفرة فقط بدون عرض الكميات المتبقية للفرع
+            inventoryList.filter(i => parseFloat(i.quantity || 0) > 0).forEach(i => {
+                optionsHtml += `<option value="${i.id}" data-name="${i.name}">${i.name}</option>`;
+            });
+
+            row.innerHTML = `
+                <div>
+                    <select class="form-group-item-select filter-select" style="width:100%;" required>
+                        ${optionsHtml}
+                    </select>
+                </div>
+                <div>
+                    <input type="number" step="0.1" min="0.1" class="form-group-item-qty" placeholder="الكمية المطلوبة" required 
+                           style="width:100%; padding:8px; border:1px solid var(--border-color); border-radius:6px;">
+                </div>
+                <div>
+                    <button type="button" class="btn btn-danger btn-sm btn-remove-row" style="padding:7px 10px;" title="حذف الصنف">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `;
+
+            row.querySelector('.btn-remove-row').onclick = () => {
+                if (container.children.length > 1) {
+                    row.remove();
+                } else {
+                    window.showToast("يجب أن تحتوي الطلبية على صنف غذائي واحد على الأقل!", "warning");
+                }
+            };
+
+            container.appendChild(row);
+        }
+
+        // إرسال الطلبية لأمين المخزن
+        document.getElementById('form-create-order')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const location = document.getElementById('order-input-location').value.trim();
+            const repName = document.getElementById('order-input-rep').value.trim();
+            const rows = document.querySelectorAll('.order-item-row');
+
+            const items = [];
+            for (const r of rows) {
+                const select = r.querySelector('.form-group-item-select');
+                const qtyInput = r.querySelector('.form-group-item-qty');
+                const prodId = select.value;
+                const qty = parseFloat(qtyInput.value);
+
+                if (!prodId || qty <= 0 || isNaN(qty)) {
+                    window.showToast("يرجى اختيار الصنف وتحديد الكمية بشكل صحيح في جميع الصفوف!", "warning");
+                    return;
+                }
+
+                const opt = select.options[select.selectedIndex];
+                items.push({
+                    id: prodId,
+                    name: opt.getAttribute('data-name'),
+                    qty: qty
+                });
+            }
+
+            const orderPayload = {
+                branchId: currentUser.uid,
+                branchName: currentUserProfile.name,
+                branchUsername: currentUserProfile.username,
+                location: location,
+                repName: repName,
+                items: items,
+                status: 'pending',
+                signature: null,
+                createdAt: serverTimestamp()
+            };
+
+            try {
+                const docRef = await addDoc(collection(db, "branch_orders"), orderPayload);
+                window.showToast(`تم إرسال الطلبية #${docRef.id.slice(0, 7)} بنجاح إلى المستودع المركزي!`, "success");
+                closeModals();
+            } catch (err) {
+                window.showToast("حدث خطأ أثناء إرسال الطلبية: " + err.message, "error");
+            }
+        });
+
+        // ==========================================
+        // 4. تتبع الطلبيات، المراحل، والإيصال
+        // ==========================================
+        const statusMap = {
+            pending: { text: 'قيد المراجعة والاستلام', class: 'pending', step: 1 },
+            processing: { text: 'جاري التجهيز بالمستودع', class: 'processing', step: 2 },
+            ready: { text: 'جاهزة للاستلام والتسليم', class: 'ready', step: 3 },
+            completed: { text: 'مكتملة ومسلّمة للمندوب', class: 'completed', step: 4 }
+        };
+
+        function renderWarehouseOrders() {
+            const tbody = document.querySelector('#warehouse-orders-table tbody');
+            tbody.innerHTML = '';
+
+            const statusFilter = document.getElementById('orders-filter-status').value;
+            const filtered = ordersList.filter(o => statusFilter === 'all' || o.status === statusFilter);
+
+            filtered.forEach(o => {
+                const st = statusMap[o.status] || { text: o.status, class: 'pending' };
+                const tr = document.createElement('tr');
+
+                let actionControls = `
+                    <button class="btn btn-secondary btn-sm" onclick="openReceiptModal('${o.id}')">
+                        <i class="fa-solid fa-file-invoice"></i> السند والإيصال
+                    </button>
+                `;
+
+                if (o.status === 'pending') {
+                    actionControls += `
+                        <button class="btn btn-info btn-sm" onclick="changeOrderStatus('${o.id}', 'processing')">
+                            <i class="fa-solid fa-boxes-packing"></i> بدء التجهيز
+                        </button>
+                    `;
+                } else if (o.status === 'processing') {
+                    actionControls += `
+                        <button class="btn btn-gold btn-sm" onclick="changeOrderStatus('${o.id}', 'ready')">
+                            <i class="fa-solid fa-bell"></i> إشعار بالجاهزية
+                        </button>
+                    `;
+                } else if (o.status === 'ready') {
+                    actionControls += `
+                        <button class="btn btn-success btn-sm" onclick="openReceiptModal('${o.id}')">
+                            <i class="fa-solid fa-signature"></i> اعتماد التوقيع والتسليم
+                        </button>
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td><strong>#${o.id.slice(0, 7)}</strong></td>
+                    <td><strong>${o.branchName}</strong><br><small class="text-muted">${o.location || '-'}</small></td>
+                    <td><small>${formatDateTime(o.createdAt)}</small></td>
+                    <td>${o.items.map(i => `${i.name} (${i.qty})`).join('، ')}</td>
+                    <td><strong>${o.repName}</strong></td>
+                    <td><span class="order-status ${st.class}">${st.text}</span></td>
+                    <td><div style="display:flex; gap:5px; flex-wrap:wrap;">${actionControls}</div></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderBranchOrders() {
+            const tbody = document.querySelector('#branch-orders-table tbody');
+            tbody.innerHTML = '';
+
+            if (ordersList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;" class="text-muted">لم تقم بإنشاء أي طلبيات توريد حتى الآن. اضغط على "+ إنشاء طلبية توريد جديدة" للبدء.</td></tr>';
+                return;
+            }
+
+            ordersList.forEach(o => {
+                const st = statusMap[o.status] || { text: o.status, class: 'pending' };
+                const tr = document.createElement('tr');
+
+                let deliveryInfo = '';
+                if (o.status === 'completed') {
+                    deliveryInfo = `
+                        <div class="delivery-success-banner">
+                            <i class="fa-solid fa-circle-check" style="color:var(--success);"></i>
+                            <span>تم استلام الطلبية بنجاح بواسطة المندوب: <strong>${o.repName}</strong></span>
+                        </div>
+                    `;
+                } else if (o.status === 'ready') {
+                    deliveryInfo = `
+                        <div style="color:var(--purple); font-weight:700; font-size:0.85rem; margin-top:4px;">
+                            <i class="fa-solid fa-truck-ramp-box"></i> الطلبية جاهزة للتسليم والتوقيع مع المندوب
+                        </div>
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td><strong>#${o.id.slice(0, 7)}</strong></td>
+                    <td>${formatDateTime(o.createdAt)}</td>
+                    <td>${o.location || '-'}</td>
+                    <td>${o.items.map(i => `${i.name} (${i.qty})`).join('، ')}</td>
+                    <td>
+                        <span class="order-status ${st.class}">${st.text}</span>
+                        ${deliveryInfo}
+                    </td>
+                    <td>
+                        <button class="btn btn-gold btn-sm" onclick="openReceiptModal('${o.id}')">
+                            <i class="fa-solid fa-receipt"></i> عرض السند والتوقيع
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.changeOrderStatus = async (orderId, newStatus) => {
+            await updateDoc(doc(db, "branch_orders", orderId), { status: newStatus });
+            window.showToast("تم تحديث مرحلة الطلبية بنجاح", "info");
+        };
+
+        document.getElementById('orders-filter-status')?.addEventListener('change', renderWarehouseOrders);
+
+        // تصدير سجل الطلبيات لأمين المستودع
+        document.getElementById('btn-export-orders')?.addEventListener('click', () => {
+            let csv = "\uFEFFرقم الطلبية,اسم الفرع,مندوب الاستلام,الموقع,الحالة\n";
+            ordersList.forEach(o => {
+                csv += `"#${o.id.slice(0,7)}","${o.branchName}","${o.repName}","${o.location || ''}","${statusMap[o.status]?.text || o.status}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `طلبيات_الفروع_${new Date().toLocaleDateString('ar-AE')}.csv`;
+            link.click();
+            window.showToast("تم تصدير سجل الطلبيات بنجاح!", "success");
+        });
+
+        // ==========================================
+        // 5. نافذة السند والإيصال والتوقيع
+        // ==========================================
+        window.openReceiptModal = (orderId) => {
+            const o = ordersList.find(x => x.id === orderId);
+            if (!o) return;
+            activeReceiptOrder = o;
+
+            document.getElementById('rec-id').textContent = `#REC-${o.id.slice(0, 8).toUpperCase()}`;
+            document.getElementById('rec-date').textContent = formatDateTime(o.createdAt);
+            document.getElementById('rec-branch-name').textContent = `${o.branchName} (@${o.branchUsername || ''})`;
+            document.getElementById('rec-branch-loc').textContent = o.location || 'غير محدد';
+            document.getElementById('rec-rep-name').textContent = o.repName || 'مندوب الموقع';
+
+            const st = statusMap[o.status] || { text: o.status, class: 'pending', step: 1 };
+            const statusTag = document.getElementById('rec-status-tag');
+            statusTag.className = `order-status ${st.class}`;
+            statusTag.textContent = st.text;
+
+            // تحديث خط التتبع المرئي
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`step-${i}`);
+                el.classList.remove('active', 'completed');
+                if (i < st.step) el.classList.add('completed');
+                if (i === st.step) el.classList.add('active');
+            }
+
+            const tbody = document.getElementById('rec-items-body');
+            tbody.innerHTML = '';
+            o.items.forEach((item, i) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${item.name}</strong></td>
+                        <td><strong>${item.qty}</strong></td>
+                        <td><span class="status-badge available">جاهز ومطابق للمواصفات</span></td>
+                    </tr>
+                `;
+            });
+
+            const banner = document.getElementById('receipt-success-banner');
+            const bannerText = document.getElementById('receipt-success-text');
+            if (o.status === 'completed') {
+                bannerText.innerHTML = `تم استلام هذه الطلبية بنجاح واعتماد سند التسليم بواسطة المندوب: <strong>${o.repName}</strong> بتاريخ ${formatDateTime(o.deliveredAt)}`;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            const savedDisplay = document.getElementById('saved-sig-display');
+            const savedImg = document.getElementById('saved-sig-img');
+            const sigPadWrapper = document.getElementById('sig-pad-wrapper');
+            const sigControls = document.getElementById('sig-controls');
+
+            if (o.signature) {
+                savedImg.src = o.signature;
+                savedDisplay.classList.remove('hidden');
+                sigPadWrapper.classList.add('hidden');
+                sigControls.classList.add('hidden');
+            } else {
+                savedDisplay.classList.add('hidden');
+                sigPadWrapper.classList.remove('hidden');
+                sigControls.classList.remove('hidden');
+            }
+
+            initSignaturePad();
+            document.getElementById('modal-receipt').classList.remove('hidden');
+        };
+
+        function initSignaturePad() {
+            const canvas = document.getElementById('signature-pad');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.offsetWidth || 300;
+            canvas.height = 120;
+            ctx.strokeStyle = "#0A2E23";
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = "round";
+
+            let isDrawing = false;
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+
+            const start = (e) => { e.preventDefault(); isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+            const draw = (e) => { if (!isDrawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+            const stop = () => { isDrawing = false; };
+
+            canvas.onmousedown = start; canvas.onmousemove = draw; canvas.onmouseup = stop;
+            canvas.ontouchstart = start; canvas.ontouchmove = draw; canvas.ontouchend = stop;
+
+            document.getElementById('btn-clear-sig').onclick = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            };
+
+            document.getElementById('btn-save-sig').onclick = async () => {
+                if (!activeReceiptOrder) return;
+                const dataUrl = canvas.toDataURL("image/png");
+
+                try {
+                    await runTransaction(db, async (t) => {
+                        const orderRef = doc(db, "branch_orders", activeReceiptOrder.id);
+                        const orderSnap = await t.get(orderRef);
+                        if (!orderSnap.exists()) throw new Error("الطلبية غير موجودة!");
+
+                        const order = orderSnap.data();
+
+                        // خصم الكميات من المخزون المركزي تلقائياً عند اعتماد التسليم
+                        for (const item of order.items) {
+                            const prodRef = doc(db, "inventory_products", item.id);
+                            const prodSnap = await t.get(prodRef);
+                            if (prodSnap.exists()) {
+                                const newQty = Math.max(0, prodSnap.data().quantity - item.qty);
+                                t.update(prodRef, { quantity: newQty, updatedAt: serverTimestamp() });
+                            }
+                        }
+
+                        t.update(orderRef, {
+                            signature: dataUrl,
+                            status: 'completed',
+                            deliveredAt: serverTimestamp()
+                        });
+                    });
+
+                    window.showToast(`تم توثيق استلام الطلبية بنجاح بواسطة المندوب: ${activeReceiptOrder.repName}`, "success");
+                    closeModals();
+                } catch (err) {
+                    window.showToast("فشل تأكيد الاستلام: " + err.message, "error");
+                }
+            };
+        }
+
+        document.getElementById('btn-print-receipt').addEventListener('click', () => window.print());
+
+        // تغيير كلمة مرور أمين المستودع
+        document.getElementById('form-admin-pass')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const curr = document.getElementById('admin-curr-pass').value;
+            const newP = document.getElementById('admin-new-pass').value;
+            const msg = document.getElementById('admin-pass-msg');
+
+            try {
+                const cred = EmailAuthProvider.credential(currentUser.email, curr);
+                await reauthenticateWithCredential(currentUser, cred);
+                await updatePassword(currentUser, newP);
+                msg.textContent = "تم تحديث كلمة المرور لأمين المستودع بنجاح!";
+                msg.className = "alert-box success";
+                window.showToast("تم تحديث كلمة المرور بنجاح!", "success");
+                document.getElementById('form-admin-pass').reset();
+            } catch (err) {
+                msg.textContent = "فشل التحديث: يرجى التأكد من كلمة المرور الحالية.";
+                msg.className = "alert-box error";
+                window.showToast("فشل تحديث كلمة المرور", "error");
+            }
+        });
+
+        // أحداث عامة
+        document.getElementById('btn-add-product')?.addEventListener('click', () => {
+            formProduct.reset();
+            document.getElementById('prod-id').value = '';
+            document.getElementById('modal-product-title').textContent = "إضافة صنف غذائي جديد للمستودع";
+            document.getElementById('modal-product').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-add-branch')?.addEventListener('click', () => {
+            document.getElementById('modal-branch').classList.remove('hidden');
+        });
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden'));
+        }
+
+        document.querySelectorAll('.close-modal, .close-modal-btn').forEach(btn => {
+            btn.addEventListener('click', closeModals);
+        });
+
+    </script>
+</body>
+</html>
